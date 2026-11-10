@@ -294,7 +294,7 @@ msgstr ""
 #: code:addons/l10n_es_stock_picking_deca/models/stock_picking.py:0
 #, python-format
 msgid ""
-"The DeCA document can only be generated for outgoing delivery orders.\n"
+"The DeCA document can only be generated for outgoing delivery or inter-warehouse orders.\n"
 "\n"
 "Incorrect transfers selected: %s"
 msgstr ""
