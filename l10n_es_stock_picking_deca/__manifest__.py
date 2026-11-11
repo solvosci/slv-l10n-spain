@@ -3,7 +3,7 @@
 
 {
     'name': "Spain - DeCA on Outgoing Delivery Orders",
-    'version': '17.0.1.1.0',
+    'version': '17.0.1.2.0',
     'category': 'Inventory/Inventory',
     'summary': 'Administrative Control Document (DeCA) on outgoing delivery orders',
     'description': """
@@ -25,13 +25,14 @@ Adds the functionality needed to mark an outgoing delivery order
 """,
     'author': 'Solvos',
     'license': 'AGPL-3',
-    'depends': ['stock'],
+    'depends': ['stock_picking_sign_interwarehouse'],
     'external_dependencies': {
         'python': ['hashlib'],
     },
     'data': [
         'views/res_config_settings_views.xml',
         'views/stock_picking_views.xml',
+        'views/stock_picking_type_views.xml',
         'report/stock_picking_report_templates.xml',
     ],
     'installable': True,
