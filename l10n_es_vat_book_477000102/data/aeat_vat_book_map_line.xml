@@ -1,0 +1,5 @@
+<odoo>
+    <record id="l10n_es_vat_book.aeat_vat_book_map_line_p_iva" model="aeat.vat.book.map.line">
+        <field name="excluded_account_xmlid_id" search="[('name', '=', 'account_477000102')]"/>
+    </record>
+</odoo>
