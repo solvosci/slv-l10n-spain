@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="l10n_es_aeat_mod303.aeat_mod303_2024_10_map_line_83"
+            model="l10n.es.aeat.map.tax.line">
+        <field name="tax_xmlid_ids" eval="[(3, ref('l10n_es_aeat_mod303.s_iva0_art22'))]"/>
+    </record>
+    <record id="l10n_es_aeat_mod303.aeat_mod303_2024_10_map_line_60"
+            model="l10n.es.aeat.map.tax.line">
+        <field name="tax_xmlid_ids" eval="[(4, ref('l10n_es_aeat_mod303.s_iva0_art22'))]"/>
+    </record>
+</odoo>
