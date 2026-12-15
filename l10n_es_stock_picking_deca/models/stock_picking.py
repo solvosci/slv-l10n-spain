@@ -1,13 +1,17 @@
 # © 2026 Solvos Consultoría Informática (<http://www.solvos.es>)
 # License AGPL-3 - See http://www.gnu.org/licenses/agpl-3.0.html
 
-from odoo import _, models
+from odoo import _, models, fields
 from odoo.exceptions import UserError
 
 
 class StockPicking(models.Model):
     _name = 'stock.picking'
     _inherit = ['stock.picking', 'deca.document.mixin']
+
+    deca_required = fields.Boolean(
+        related='picking_type_id.deca_required'
+    )
 
     def _get_deca_url_path(self):
         self.ensure_one()
@@ -18,12 +22,12 @@ class StockPicking(models.Model):
         return "DeCA_%s.pdf" % (self.name or self.id)
 
     def _check_deca_can_generate_extra(self):
-        not_outgoings = self.filtered(lambda x: x.picking_type_code != "outgoing")
-        if not_outgoings:
+        not_deca_required = self.filtered(lambda x: not x.picking_type_id.deca_required and x.is_interwarehouse)
+        if not_deca_required:
             raise UserError(_(
-                "The DeCA document can only be generated for outgoing delivery orders.\n\n"
+                "The DeCA document can only be generated for outgoing delivery or inter-warehouse orders.\n\n"
                 "Incorrect transfers selected: %s",
-                ", ".join(not_outgoings.mapped("name"))
+                ", ".join(not_deca_required.mapped("name"))
             ))
         not_done = self.filtered(lambda x: x.state != "done")
         if not_done:
